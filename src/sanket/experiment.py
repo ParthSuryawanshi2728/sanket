@@ -48,7 +48,8 @@ class ExperimentProtocol:
     """Everything that must be the same for every model that is compared.
 
     The defaults are the shared v0.3.0 budget: ``EPOCHS``, ``BATCH_SIZE`` and the
-    first of ``LEARNING_RATES``.
+    first of ``LEARNING_RATES``. ``max_frame_step`` above 1 turns on frame-rate
+    augmentation (see :class:`sanket.training.TrainConfig`).
     """
 
     epochs: int = EPOCHS
@@ -56,6 +57,7 @@ class ExperimentProtocol:
     learning_rate: float = LEARNING_RATES[0]
     hidden_size: int = Config.hidden_size
     seeds: tuple[int, ...] = (0, 1, 2)
+    max_frame_step: int = 1
 
     def __post_init__(self) -> None:
         if not self.seeds:
@@ -66,7 +68,14 @@ class ExperimentProtocol:
     @property
     def train_config(self) -> TrainConfig:
         """The settings of the training loop."""
-        return TrainConfig(self.epochs, self.batch_size, self.learning_rate)
+        return TrainConfig(self.epochs, self.batch_size, self.learning_rate, self.max_frame_step)
+
+
+def run_name(model: str, protocol: ExperimentProtocol) -> str:
+    """Folder and file name of a run: the model, plus the augmentation if it is on."""
+    if protocol.max_frame_step == 1:
+        return model
+    return f"{model}-frame-step{protocol.max_frame_step}"
 
 
 @dataclass(frozen=True)
@@ -91,13 +100,15 @@ def run_seed(
     checkpoint_root: Path,
     device: torch.device | None = None,
 ) -> SeedResult:
-    """Train one seed, save ``<checkpoint_root>/<model>/seed<seed>.pt`` and score it on val.
+    """Train one seed, save ``<checkpoint_root>/<run name>/seed<seed>.pt``, score it on val.
+
+    The run name is :func:`run_name`: the model, plus the augmentation if it is on.
 
     The score is that of the saved best-validation checkpoint, not of the last epoch.
     The test split is not an input here, so it cannot be used.
     """
     device = device or torch.device("cpu")
-    checkpoint = checkpoint_root / model / f"seed{seed}.pt"
+    checkpoint = checkpoint_root / run_name(model, protocol) / f"seed{seed}.pt"
     config = Config(
         num_classes=len(classes), seed=seed, hidden_size=protocol.hidden_size, model=model
     )
@@ -146,13 +157,17 @@ def summarize(
 
     The std is ``None`` (JSON ``null``) when there is only one seed.
     """
+    saved_protocol = asdict(protocol)
+    if protocol.max_frame_step == 1:
+        # Left out when off, so plain summaries match the earlier ones in comparisons.
+        del saved_protocol["max_frame_step"]
     stats = {
         name: mean_and_std([getattr(result, name) for result in results]) for name in _SUMMARISED
     }
     return {
         "model": model,
         "parameters": parameters,
-        "protocol": asdict(protocol),
+        "protocol": saved_protocol,
         "manifest_sha256": manifest_sha256,
         "classes": num_classes,
         "seeds": [asdict(result) for result in results],

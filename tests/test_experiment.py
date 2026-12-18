@@ -15,6 +15,7 @@ from sanket.experiment import (
     SeedResult,
     mean_and_std,
     run_experiment,
+    run_name,
     run_seed,
     sha256_file,
     summarize,
@@ -91,6 +92,27 @@ def test_run_seed_saves_checkpoint_and_scores_val(tmp_path: Path, rng: np.random
     assert result.seconds_per_epoch > 0
 
 
+def test_run_name_adds_the_augmentation_only_when_it_is_on() -> None:
+    assert run_name("transformer", ExperimentProtocol()) == "transformer"
+    augmented = ExperimentProtocol(max_frame_step=6)
+    assert run_name("transformer", augmented) == "transformer-frame-step6"
+    assert augmented.train_config.max_frame_step == 6
+
+
+def test_augmented_run_has_its_own_folder(tmp_path: Path, rng: np.random.Generator) -> None:
+    protocol = ExperimentProtocol(
+        epochs=1, batch_size=4, learning_rate=1e-2, hidden_size=16, seeds=(0,), max_frame_step=3
+    )
+
+    run_seed("gru", 0, protocol, _samples(rng, 2), _samples(rng, 1), CLASSES, tmp_path)
+
+    assert (tmp_path / "gru-frame-step3" / "seed0.pt").is_file()
+    assert not (tmp_path / "gru").exists()
+    assert (
+        load_checkpoint(tmp_path / "gru-frame-step3" / "seed0.pt").train_config.max_frame_step == 3
+    )
+
+
 def test_same_seed_gives_same_result(tmp_path: Path, rng: np.random.Generator) -> None:
     train_samples, val_samples = _samples(rng, 2), _samples(rng, 1)
 
@@ -125,6 +147,15 @@ def test_summary_mean_and_std() -> None:
     assert [seed["seed"] for seed in summary["seeds"]] == [0, 1]  # type: ignore[attr-defined]
     assert summary["parameters"] == 123
     assert summary["manifest_sha256"] == "abc"
+
+
+def test_summary_writes_the_frame_step_only_when_augmentation_is_on() -> None:
+    plain = summarize("gru", PROTOCOL, "abc", 4, 123, [_result(0, 0.8)])
+    augmented = ExperimentProtocol(max_frame_step=6)
+    with_step = summarize("gru", augmented, "abc", 4, 123, [_result(0, 0.8)])
+
+    assert "max_frame_step" not in plain["protocol"]  # same as summaries made before it
+    assert with_step["protocol"]["max_frame_step"] == 6
 
 
 def test_summary_with_one_seed_is_json_safe() -> None:
