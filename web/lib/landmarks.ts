@@ -1,4 +1,9 @@
-import type { HolisticLandmarkerResult } from "@mediapipe/tasks-vision";
+import type {
+    HandLandmarkerResult,
+    HolisticLandmarkerResult,
+    NormalizedLandmark,
+    PoseLandmarkerResult,
+} from "@mediapipe/tasks-vision";
 
 export const NUM_LANDMARKS = 75;
 
@@ -39,4 +44,62 @@ export function frameArrays(
         });
     }
     return { points, mask };
+}
+
+// Pose indices of the wrists (MediaPipe Pose: 15 = subject's left, 16 = subject's right).
+const POSE_LEFT_WRIST = 15;
+const POSE_RIGHT_WRIST = 16;
+
+type Hand = NormalizedLandmark[];
+
+function wristDistance(hand: Hand, wrist: NormalizedLandmark, aspect: number): number {
+    // x is scaled by the aspect, so that one unit of x and of y are the same length.
+    return Math.hypot((hand[0].x - wrist.x) * aspect, hand[0].y - wrist.y);
+}
+
+/**
+ * Decide which detected hand is the subject's left and which is the right.
+ *
+ * Uses the distance from each hand's wrist to the pose wrists, not the
+ * handedness label. The label assumes a mirrored image, so it would be wrong
+ * for unmirrored frames. Without a pose, hands are dropped.
+ */
+export function assignHands(
+    pose: NormalizedLandmark[] | undefined,
+    hands: Hand[],
+    aspect: number,
+): { left?: Hand; right?: Hand } {
+    if (!pose?.length || hands.length === 0) return {};
+    if (pose.length !== 33) throw new Error(`pose has ${pose.length} points, expected 33`);
+    const leftWrist = pose[POSE_LEFT_WRIST];
+    const rightWrist = pose[POSE_RIGHT_WRIST];
+
+    if (hands.length === 1) {
+        const [only] = hands;
+        return wristDistance(only, leftWrist, aspect) <= wristDistance(only, rightWrist, aspect)
+            ? { left: only }
+            : { right: only };
+    }
+    const [a, b] = hands;
+    const straight = wristDistance(a, leftWrist, aspect) + wristDistance(b, rightWrist, aspect);
+    const swapped = wristDistance(a, rightWrist, aspect) + wristDistance(b, leftWrist, aspect);
+    return straight <= swapped ? { left: a, right: b } : { left: b, right: a };
+}
+
+/** Same output as `frameArrays`, built from Pose Landmarker + Hand Landmarker results. */
+export function frameArraysFromPoseHands(
+    poseResult: Pick<PoseLandmarkerResult, "landmarks">,
+    handResult: Pick<HandLandmarkerResult, "landmarks">,
+    aspect: number,
+): FrameArrays {
+    const pose = poseResult.landmarks[0];
+    const { left, right } = assignHands(pose, handResult.landmarks, aspect);
+    return frameArrays(
+        {
+            poseLandmarks: pose ? [pose] : [],
+            leftHandLandmarks: left ? [left] : [],
+            rightHandLandmarks: right ? [right] : [],
+        },
+        aspect,
+    );
 }
