@@ -13,4 +13,12 @@ describe("Button", () => {
         );
         expect(html).toContain("text-red-500");
     });
+    it("is at least 44 px tall", () => {
+        expect(renderToStaticMarkup(createElement(Button))).toContain("min-h-target");
+    });
+    it("keeps the large size at 48 px, not 44", () => {
+        const html = renderToStaticMarkup(createElement(Button, { size: "lg" }));
+        expect(html).toContain("min-h-12");
+        expect(html).not.toContain("min-h-target");
+    });
 });
