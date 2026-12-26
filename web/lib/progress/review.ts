@@ -70,7 +70,9 @@ export function applyAnswer(
 
     const updated: SignProgress = {
         firstSeen: previous?.firstSeen ?? day,
-        lastSeen: day,
+        lastSeen: previous && previous.lastSeen > day
+            ? previous.lastSeen
+            : day,
         correct: (previous?.correct ?? 0) + (correct ? 1 : 0),
         box: nextBox(previous?.box ?? 1, correct),
     };

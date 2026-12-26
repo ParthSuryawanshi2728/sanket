@@ -80,15 +80,13 @@ describe("dueSigns", () => {
 
     it("returns the most overdue signs first", () => {
         const state = stateWithSigns({
-            recent: sign("2026-12-25", 1),
-            overdue: sign("2026-12-10", 1),
-            veryOverdue: sign("2026-12-01", 1),
+            hello: sign("2026-12-01", 5),
+            world: sign("2026-12-10", 1),
         });
 
         expect(dueSigns(state, "2026-12-26").map((item) => item.slug)).toEqual([
-            "veryOverdue",
-            "overdue",
-            "recent",
+            "world",
+            "hello",
         ]);
     });
 
@@ -176,6 +174,21 @@ describe("applyAnswer", () => {
             lastSeen: "2026-12-26",
             correct: 3,
             box: 1,
+        });
+    });
+
+    it("does not move lastSeen backwards when given an earlier date", () => {
+        const state = stateWithSigns({
+            hello: sign("2026-12-26", 2, 3, "2026-12-20"),
+        });
+
+        const updated = applyAnswer(state, "hello", true, "2026-12-25");
+
+        expect(updated.signs.hello).toEqual({
+            firstSeen: "2026-12-20",
+            lastSeen: "2026-12-26",
+            correct: 4,
+            box: 3,
         });
     });
 
