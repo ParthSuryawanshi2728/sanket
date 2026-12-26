@@ -115,6 +115,21 @@ describe("applyAnswer", () => {
         });
     });
 
+    it("limits a new sign to one box increase per day", () => {
+        let state = createInitialState();
+
+        state = applyAnswer(state, "hello", true, "2026-12-26");
+        state = applyAnswer(state, "hello", true, "2026-12-26");
+        state = applyAnswer(state, "hello", true, "2026-12-26");
+
+        expect(state.signs.hello).toEqual({
+            firstSeen: "2026-12-26",
+            lastSeen: "2026-12-26",
+            correct: 3,
+            box: 2,
+        });
+    });
+
     it("creates a new sign in Box 1 after a wrong answer", () => {
         const state = createInitialState();
 
@@ -124,6 +139,20 @@ describe("applyAnswer", () => {
             firstSeen: "2026-12-26",
             lastSeen: "2026-12-26",
             correct: 0,
+            box: 1,
+        });
+    });
+
+    it("keeps a sign in Box 1 after a wrong answer followed by a right answer on the same day", () => {
+        let state = createInitialState();
+
+        state = applyAnswer(state, "hello", false, "2026-12-26");
+        state = applyAnswer(state, "hello", true, "2026-12-26");
+
+        expect(state.signs.hello).toEqual({
+            firstSeen: "2026-12-26",
+            lastSeen: "2026-12-26",
+            correct: 1,
             box: 1,
         });
     });
@@ -139,6 +168,20 @@ describe("applyAnswer", () => {
             firstSeen: "2026-12-10",
             lastSeen: "2026-12-26",
             correct: 4,
+            box: 3,
+        });
+    });
+
+    it("increases the box by one on the next day", () => {
+        let state = createInitialState();
+
+        state = applyAnswer(state, "hello", true, "2026-12-26");
+        state = applyAnswer(state, "hello", true, "2026-12-27");
+
+        expect(state.signs.hello).toEqual({
+            firstSeen: "2026-12-26",
+            lastSeen: "2026-12-27",
+            correct: 2,
             box: 3,
         });
     });
@@ -169,7 +212,7 @@ describe("applyAnswer", () => {
             firstSeen: "2026-12-20",
             lastSeen: "2026-12-26",
             correct: 4,
-            box: 3,
+            box: 2,
         });
     });
 

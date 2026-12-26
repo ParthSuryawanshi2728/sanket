@@ -53,8 +53,9 @@ export function dueSigns(state: ProgressState, today: string, limit?: number): D
 
 /**
  * Applies an answer to a sign and returns a new progress state.
- * A correct answer increases the correct count and moves the sign up one box.
- * A wrong answer resets the box to 1 without decreasing the correct count.
+ * A correct answer increases the correct count and moves the sign up
+ * one box at most per day. A wrong answer resets the box to 1.
+ * The lastSeen date never moves backwards.
  */
 export function applyAnswer(
     state: ProgressState,
@@ -63,12 +64,13 @@ export function applyAnswer(
     day: string,
 ): ProgressState {
     const previous = state.signs[slug];
+    const canMoveUp = !previous || day > previous.lastSeen;
 
     const updated: SignProgress = {
         firstSeen: previous?.firstSeen ?? day,
         lastSeen: previous && previous.lastSeen > day ? previous.lastSeen : day,
         correct: (previous?.correct ?? 0) + (correct ? 1 : 0),
-        box: nextBox(previous?.box ?? 1, correct),
+        box: correct ? (canMoveUp ? nextBox(previous?.box ?? 1, true) : previous.box) : 1,
     };
 
     return {
