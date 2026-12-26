@@ -1,13 +1,7 @@
-
 import { describe, expect, it } from "vitest";
 
 import { addDays } from "@/lib/progress/day";
-import {
-    applyAnswer,
-    dueSigns,
-    intervalDays,
-    nextBox,
-} from "@/lib/progress/review";
+import { applyAnswer, dueSigns, intervalDays, nextBox } from "@/lib/progress/review";
 import { createInitialState, type ProgressState } from "@/lib/progress/state";
 
 function stateWithSigns(signs: ProgressState["signs"]): ProgressState {
@@ -17,12 +11,7 @@ function stateWithSigns(signs: ProgressState["signs"]): ProgressState {
     };
 }
 
-function sign(
-    lastSeen: string,
-    box: number,
-    correct = 0,
-    firstSeen = lastSeen,
-) {
+function sign(lastSeen: string, box: number, correct = 0, firstSeen = lastSeen) {
     return { firstSeen, lastSeen, correct, box };
 }
 
@@ -65,9 +54,7 @@ describe("dueSigns", () => {
             hello: sign("2026-12-25", 1),
         });
 
-        expect(dueSigns(state, "2026-12-26").map((item) => item.slug)).toEqual([
-            "hello",
-        ]);
+        expect(dueSigns(state, "2026-12-26").map((item) => item.slug)).toEqual(["hello"]);
     });
 
     it("does not include a sign one day before it is due", () => {
@@ -84,10 +71,7 @@ describe("dueSigns", () => {
             world: sign("2026-12-10", 1),
         });
 
-        expect(dueSigns(state, "2026-12-26").map((item) => item.slug)).toEqual([
-            "world",
-            "hello",
-        ]);
+        expect(dueSigns(state, "2026-12-26").map((item) => item.slug)).toEqual(["world", "hello"]);
     });
 
     it("uses alphabetical order when signs have the same due date", () => {
@@ -96,10 +80,7 @@ describe("dueSigns", () => {
             apple: sign("2026-12-25", 1),
         });
 
-        expect(dueSigns(state, "2026-12-26").map((item) => item.slug)).toEqual([
-            "apple",
-            "zebra",
-        ]);
+        expect(dueSigns(state, "2026-12-26").map((item) => item.slug)).toEqual(["apple", "zebra"]);
     });
 
     it("does not include unseen signs", () => {

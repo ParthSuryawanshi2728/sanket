@@ -30,11 +30,7 @@ export type DueSign = SignProgress & {
  * Returns signs that are due for review, with the most overdue first.
  * Signs that have never been seen are not included.
  */
-export function dueSigns(
-    state: ProgressState,
-    today: string,
-    limit?: number,
-): DueSign[] {
+export function dueSigns(state: ProgressState, today: string, limit?: number): DueSign[] {
     const due: DueSign[] = [];
 
     for (const [slug, sign] of Object.entries(state.signs)) {
@@ -70,9 +66,7 @@ export function applyAnswer(
 
     const updated: SignProgress = {
         firstSeen: previous?.firstSeen ?? day,
-        lastSeen: previous && previous.lastSeen > day
-            ? previous.lastSeen
-            : day,
+        lastSeen: previous && previous.lastSeen > day ? previous.lastSeen : day,
         correct: (previous?.correct ?? 0) + (correct ? 1 : 0),
         box: nextBox(previous?.box ?? 1, correct),
     };
