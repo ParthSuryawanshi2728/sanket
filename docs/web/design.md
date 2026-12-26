@@ -96,7 +96,7 @@ pill. **Touch targets:** at least 44 × 44 px.
 - **Desktop (1440 px):** a top bar with the same four items plus About, and the
   streak and XP on the right. Content is at most 1120 px wide; lessons at most
   640 px for the reading column.
-- The footer on desktop links to About, Privacy, Limits and Credits and repeats
+- The footer (mobile and desktop) links to About, Privacy, Limits and Credits and repeats
   "Sanket helps you practise. It can be wrong."
 
 ## Learn
@@ -271,16 +271,26 @@ The screens say "Badges" because it is the simpler word. 10 in total:
 | 1 | First lesson | Finish your first lesson |
 | 2 | Greetings done | Finish every lesson in Unit 1 |
 | 3 | 10 signs | Learn 10 signs |
-| 4 | 50 signs | Learn 50 signs |
+| 4 | 25 signs | Learn 25 signs |
 | 5 | First practice | Practise a sign for the first time |
 | 6 | Looks like it | Get your first "Looks like" result |
-| 7 | Slow and steady | Watch a sign at half speed 10 times |
+| 7 | Slow and steady | Watch signs at half speed 10 times |
 | 8 | Every angle | See one sign from all 3 sides |
 | 9 | 7-day streak | Earn XP on 7 days in a row |
 | 10 | 30-day streak | Earn XP on 30 days in a row |
 
 Earned badges are filled with "Earned {date}". Locked badges have a dashed
 border, a lock icon and a progress bar with words ("7 of 10 times").
+
+**How badges are counted**
+
+- **A lesson is done** when the learner finishes it. The progress keeps the first day.
+- **A sign is learned** after at least one right answer in an exercise. Each sign counts
+  once. A Practice result does not count.
+- **Unit 1** is the first unit of the course.
+- **Half speed** counts the watches of all signs together.
+- **All 3 sides** means Front, Side and Signer view of the same sign.
+- A badge is never taken away. It keeps the day it was first earned.
 
 ## Your data: save, load, delete
 
@@ -297,16 +307,20 @@ There is no account. Progress is kept only on this device (browser storage).
 ## Info pages
 
 About, Privacy, Limits and Credits. Tabs on mobile, a side menu on desktop.
-**All text on these pages is a draft for the team to check** (each page says so).
+The text is in `web/app/(site)/`. The numbers follow [curriculum.md](curriculum.md): 4 units,
+8 lessons and 40 signs, and Practice offers 34 of them.
 
 - **About:** what Learn and Practice do, who makes Sanket, and "Learn from people
   too" (join a class or a Deaf community event).
-- **Privacy:** the camera video never leaves the device; no account; save, load
-  and delete; what is downloaded (lessons, clips, the 2 MB sign checker).
-- **Limits:** single signs only; 48 signs for now; Sanket mostly looks at hands,
-  not face and body; signs differ by place; tips for best results.
-- **Credits:** signers and reviewers, sign data, fonts, open-source licence.
-  Names, dataset and licence are placeholders in [square brackets].
+- **Privacy:** the camera video never leaves the device; MediaPipe sends usage and
+  speed data (not the video) to Google; no account for learners; progress is only in
+  the browser; the server holds the course, the team accounts and the review log.
+  Save, load and delete are added with their screens (#214).
+- **Limits:** Sanket can be wrong; single signs only; 40 signs for now; no check of
+  facial expressions; signs differ by place; the avatar can be wrong; what "Reviewed
+  by a signer" means; tips for best results.
+- **Credits:** sign data, MediaPipe, fonts, open-source licence. The avatar credit
+  (#148) and the reviewer names (#194) are placeholders in [square brackets].
 
 ## Maintainer area
 
@@ -376,7 +390,7 @@ For aashoday, Harish and Sanskar:
 
 1. Are the XP numbers, the daily limit and the 30 XP default goal right?
 2. Are the 10 badges right? Should "Greetings done" follow the real Unit 1 name?
-3. The info page texts and the Credits placeholders need the team's words.
+3. The Credits placeholders need the avatar credit (#148) and the reviewer names (#194).
 4. Who is on the signer list for the maintainer area?
 
 For the Deaf reviewer or fluent signer (please review **Learn** and
