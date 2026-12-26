@@ -228,6 +228,13 @@ describe("recording", () => {
         expect(controller.getState()).toEqual({ status: "ready", tooDark: false });
     });
 
+    it("knows that it is dark before it tells anyone that it is ready", async () => {
+        const { controller } = setUp(undefined, 12);
+        controller.subscribe(() => controller.record());
+        await controller.start();
+        expect(controller.getState()).toEqual({ status: "ready", tooDark: true });
+    });
+
     it("forgets the light checks that already ran", async () => {
         const { controller } = setUp();
         await controller.start();
@@ -298,6 +305,20 @@ describe("recording", () => {
         await controller.start();
         expect(controller.getState().status).toBe("ready");
         expect(mediaDevices.getUserMedia).toHaveBeenCalledTimes(2);
+    });
+});
+
+describe("peek", () => {
+    it("gives a copy only while the preview is ready and has a picture", async () => {
+        const { controller, luma } = setUp();
+        expect(controller.peek()).toBeNull();
+        await controller.start();
+        expect(controller.peek()).toBe("frame 1");
+        luma.value = null;
+        expect(controller.peek()).toBeNull();
+        luma.value = 120;
+        controller.record();
+        expect(controller.peek()).toBeNull();
     });
 });
 
