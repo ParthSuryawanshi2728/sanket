@@ -115,6 +115,21 @@ describe("applyAnswer", () => {
         });
     });
 
+    it("handles a sign with the constructor slug", () => {
+        const state = createInitialState();
+
+        const updated = applyAnswer(state, "constructor", true, "2026-12-26");
+
+        expect(updated.signs["constructor"]).toEqual({
+            firstSeen: "2026-12-26",
+            lastSeen: "2026-12-26",
+            correct: 1,
+            box: 2,
+        });
+
+        expect(dueSigns(updated, "2026-12-28").map((item) => item.slug)).toEqual(["constructor"]);
+    });
+
     it("limits a new sign to one box increase per day", () => {
         let state = createInitialState();
 

@@ -63,7 +63,7 @@ export function applyAnswer(
     correct: boolean,
     day: string,
 ): ProgressState {
-    const previous = state.signs[slug];
+    const previous = Object.hasOwn(state.signs, slug) ? state.signs[slug] : undefined;
     const canMoveUp = !previous || day > previous.lastSeen;
 
     const updated: SignProgress = {
