@@ -44,10 +44,9 @@ The optional limit returns only the first requested number of signs.
 When an answer is applied:
 
 - firstSeen stays unchanged for an existing sign.
-- lastSeen becomes the answer day if it is later than or equal to the previous lastSeen day.
-- If the answer day is earlier than the previous lastSeen day, lastSeen stays unchanged.
+- For both correct and wrong answers, lastSeen remains the later of the previous lastSeen day and the answer day.
+- The box changes according to the answer and the one-box-per-day rule, even when the answer day is earlier than lastSeen.
 - correct increases by one only for a correct answer.
-- The box changes according to the answer and the one-box-per-day rule.
 
 A new sign gets firstSeen and lastSeen set to the answer day.
 
