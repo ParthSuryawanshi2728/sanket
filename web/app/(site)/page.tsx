@@ -66,7 +66,7 @@ export default function Home() {
                 <p className="mt-5">Free and open source. No account.</p>
             </TailHero>
 
-            {/* Remove this note when the lessons (#210) work and the checker is on the site (#208). */}
+            {/* Remove this note when every lesson has its clips (#219) and the checker is on the site (#208). */}
             <p className="mt-8 rounded-lg border p-3">
                 <strong>Sanket is not finished.</strong> {NOT_READY}
             </p>

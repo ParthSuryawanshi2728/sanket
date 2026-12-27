@@ -5,7 +5,10 @@
  */
 export const CHECKER_READY = process.env.CHECKER_READY === "yes";
 
-/** What is not finished on this site. Home and the info pages say it. */
+/**
+ * What is not finished on this site. Home and the info pages say it. A lesson opens only when all
+ * its signs have their clips, so keep this until every lesson has them (#219).
+ */
 export const NOT_READY = CHECKER_READY
-    ? "The lessons are not ready yet."
-    : "The lessons and Practice are not ready yet.";
+    ? "Some lessons are not ready yet."
+    : "Some lessons and Practice are not ready yet.";
