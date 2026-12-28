@@ -34,6 +34,60 @@ vectors and times it (see `docs/web/onnx-browser.md`). `lib/classes.json` holds 
 sign names, in the order of the scores. It is the `classes` list of `onnx-golden.json`,
 and a test checks that the two match.
 
+## Practice
+
+Practice needs the sign model above and the MediaPipe files. Without them the site still
+builds, and Practice says that the camera check is not ready yet. This gets all of them and checks
+their SHA-256 (`docs/web/deploy.md`, section 9):
+
+```bash
+npm run checker-files
+```
+
+Then start the site again: `next.config.ts` looks for the files only at the start.
+
+- `lib/capture/` runs the camera and picks 15 frames of a 3-second recording.
+- `lib/practice/checker.ts` finds the hands and body in the frames
+  (`lib/landmarker.worker.ts`), asks the model, and uses the rule in `lib/practice/rule.ts`.
+- `lib/practice/controller.ts` holds the steps of the screen, from the camera to the result.
+- The test page `/spike/practice` gives videos to the checker and counts the results
+  (`docs/web/practice-rule.md`).
+
+The header `Content-Security-Policy: connect-src` in `lib/security-headers.ts` stops the usage data
+that MediaPipe sends to Google. The Privacy page depends on it. It allows this site and our
+Supabase project, which holds the avatar files. If browser code must call another server, add
+only that server to the header.
+
+The other browser rules are in the same file. `docs/web/security-headers.md` says why each one is
+there and how to check them. Import `z` from `@/lib/zod`, not from `zod`.
+
+## Avatar
+
+`components/avatar/avatar-player.tsx` shows one sign. It loads three.js only when it is on the
+page. `lib/avatar/` holds its parts: the state, the addresses and the 3D scene.
+
+```tsx
+<div className="h-100">
+  <AvatarPlayer label="The sign for Hello" model={modelUrl("noor")} clip={clipUrl("hello", 1)} />
+</div>
+```
+
+- The player fills its parent, so the parent must have a height.
+- `label` is read out by screen readers. In an exercise, do not put the answer in it.
+- `loop`, `speed` and `view` are props. `play()`, `pause()` and `restart()` are on the `ref`.
+- `onEnd` is called each time the clip comes to its end.
+
+The player adds 204 KB of compressed JavaScript (three.js and the glTF loader). It loads after the
+page, and only on pages with a player. The Noor model is 1.3 MB (0.8 MB compressed), and the browser
+keeps it for the next sign. On an Apple M5 laptop, four players at once ran at 60 frames per second.
+
+`components/avatar/sign-clip.tsx` is the player with its buttons (Replay, Repeat, 0.5×, View). Use
+it in a lesson. It needs the `ProgressProvider`, because it counts the half-speed watches and the
+views for the badges (`lib/avatar/watch.ts`). It does not show the word of the sign.
+
+The avatar files are not in git (`docs/web/avatar-licence.md`). To try the player, get them from a maintainer, put
+them in `public/avatar/model/` and `public/avatar/clips/`, and open `/spike/player`.
+
 ## Test and check
 
 ```bash
@@ -50,10 +104,11 @@ npm run build
 web code gives the same results as Python on them. Do not edit them by hand: run the
 script again from the repository root.
 
-| File                    | Made by                                                    | Used by                  |
-| ----------------------- | ---------------------------------------------------------- | ------------------------ |
-| `normalize-golden.json` | `scripts/make_normalize_golden.py`                         | `lib/normalize.test.ts`  |
-| `onnx-golden.json`      | `scripts/export_onnx.py --golden` (see `docs/web/onnx.md`) | `lib/classifier.test.ts` |
+| File                        | Made by                                                    | Used by                     |
+| --------------------------- | ---------------------------------------------------------- | --------------------------- |
+| `normalize-golden.json`     | `scripts/make_normalize_golden.py`                         | `lib/normalize.test.ts`     |
+| `onnx-golden.json`          | `scripts/export_onnx.py --golden` (see `docs/web/onnx.md`) | `lib/classifier.test.ts`    |
+| `practice-rule-golden.json` | `scripts/calibrate_not_sure.py`                            | `lib/practice/rule.test.ts` |
 
 `normalize-golden.json` holds 5 validation videos, cut to their first 8 frames: the raw
 landmarks (6 decimals), the mask and the output of Python `normalize`. With 12 frames, as

@@ -57,6 +57,27 @@ describe("CaptureView", () => {
         expect(render({ status: "blocked" })).toContain('href="/learn"');
     });
 
+    it("can leave out the link to Learn, for a lesson", () => {
+        for (const status of ["asking", "blocked", "no-camera", "failed"] as const) {
+            const html = renderToStaticMarkup(
+                createElement(CaptureView<string>, { state: { status }, leave: false }),
+            );
+            expect(html).not.toContain("href=");
+            expect(html).toContain(status === "asking" ? "Turn on camera" : "Try again");
+        }
+    });
+
+    it("does not ask for a reload in a lesson, which would lose its answers", () => {
+        const html = renderToStaticMarkup(
+            createElement(CaptureView<string>, { state: { status: "blocked" }, leave: false }),
+        );
+        expect(html).not.toContain("Reload this page");
+        expect(html).toContain("Do not reload the page: that ends the lesson.");
+        expect(html).toContain("skip");
+        // Practice keeps its steps.
+        expect(render({ status: "blocked" })).toContain("Reload this page.");
+    });
+
     it("errors are announced, the first screen is not", () => {
         expect(render({ status: "blocked" })).toContain('role="alert"');
         expect(render({ status: "asking" })).not.toContain('role="alert"');

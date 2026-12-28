@@ -134,7 +134,8 @@ export class CaptureController<T> {
             return;
         }
         this.source = source;
-        this.set({ status: "ready", tooDark: false });
+        // Measure the light first: a listener can start the recording as soon as this is ready.
+        this.set({ status: "ready", tooDark: this.isDark() });
         this.checkLight(run);
     }
 
@@ -148,6 +149,13 @@ export class CaptureController<T> {
             this.after((i + 1) * STEP_MS, () => this.set({ status: "countdown", step }));
         });
         this.after(COUNTDOWN.length * STEP_MS, () => this.startRecording(run));
+    }
+
+    /** A copy of the preview now, or null if the camera is not ready. The caller must free it. */
+    peek(): T | null {
+        if (this.state.status !== "ready" || !this.source || this.source.luma() === null)
+            return null;
+        return this.source.copy();
     }
 
     /** Stop the camera and go back to the first screen. The controller can start again. */
@@ -191,10 +199,14 @@ export class CaptureController<T> {
         this.set({ status: "done", picks, frameTimes });
     }
 
+    private isDark(): boolean {
+        const luma = this.source?.luma() ?? null;
+        return luma !== null && isTooDark(luma);
+    }
+
     private checkLight(run: number): void {
         if (run !== this.run || this.state.status !== "ready") return;
-        const luma = this.source?.luma() ?? null;
-        const tooDark = luma !== null && isTooDark(luma);
+        const tooDark = this.isDark();
         if (tooDark !== this.state.tooDark) this.set({ status: "ready", tooDark });
         this.after(LIGHT_CHECK_MS, () => this.checkLight(run));
     }
