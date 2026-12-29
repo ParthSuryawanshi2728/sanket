@@ -15,10 +15,38 @@ const display = Bricolage_Grotesque({
     subsets: ["latin"],
 });
 
+
 export const metadata: Metadata = {
-    title: "Sanket",
-    description: "Indian Sign Language learning and practice",
+    metadataBase: new URL("https://sanket-ruby.vercel.app"),
+
+    title: {
+        default: "Sanket | Learn Indian Sign Language",
+        template: "%s | Sanket",
+    },
+
+    description:
+        "Learn Indian Sign Language through short, interactive lessons. Start learning your first 40 signs with Sanket.",
+
+    applicationName: "Sanket",
+
+    openGraph: {
+        type: "website",
+        siteName: "Sanket",
+        title: "Sanket | Learn Indian Sign Language",
+        description:
+            "Learn Indian Sign Language through short, interactive lessons. Start learning your first 40 signs with Sanket.",
+        url: "https://sanket-ruby.vercel.app",
+        locale: "en_IN",
+    },
+
+    twitter: {
+        card: "summary_large_image",
+        title: "Sanket | Learn Indian Sign Language",
+        description:
+            "Learn Indian Sign Language through short, interactive lessons. Start learning your first 40 signs with Sanket.",
+    },
 };
+
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
     return (
