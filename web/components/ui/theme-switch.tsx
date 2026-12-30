@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/button";
-import { currentTheme, setTheme, subscribeTheme, type Theme } from "@/lib/theme";
+import { currentTheme, revealTheme, subscribeTheme, type Theme } from "@/lib/theme";
 
 const themes: Theme[] = ["system", "light", "dark"];
 
@@ -13,10 +13,10 @@ export function ThemeSwitch() {
             {themes.map((name) => (
                 <Button
                     key={name}
-                    variant={theme === name ? "default" : "outline"}
+                    variant={theme === name ? "chosen" : "outline"}
                     aria-pressed={theme === name}
                     className="min-h-target capitalize"
-                    onClick={() => setTheme(name)}
+                    onClick={(event) => revealTheme(name, event.currentTarget)}
                 >
                     {name}
                 </Button>

@@ -1,3 +1,4 @@
+
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/page-metadata";
 import { Suspense } from "react";

@@ -15,7 +15,7 @@ Status: draft. The validation results are in. The signer review is pending.
 
 | Unit | Name | Lesson 1 | Lesson 2 |
 |---|---|---|---|
-| 1 | Greetings | Hello, How are you, Alright, Thank you, Pleased | Good Morning, Good afternoon, Good evening, Good night |
+| 1 | Greetings | Hello, How are you, Alright, Thank you, Pleased | Good morning, Good afternoon, Good evening, Good night |
 | 2 | Family | Mother, Father, Brother, Sister, Baby | Son, Daughter, Grandfather, Grandmother, Friend, Family |
 | 3 | Colours | Red, Green, Blue, Yellow, Black | White, Brown, Pink, Orange, Grey |
 | 4 | Days | Monday, Tuesday, Wednesday, Thursday, Friday | Saturday, Sunday, Today, Tomorrow, Yesterday |
@@ -29,6 +29,9 @@ Status: draft. The validation results are in. The signer review is pending.
 - A sign with a miss is weak. Weak signs stay in Learn. They are not offered in Practice.
 - A full score is weak evidence. 20 of the 34 passing signs have only 1 validation video.
 - Weak signs: Baby (0/2), Mother, Father, Brother, Yellow and Orange (1/2 each).
+- Sister passes here (2/2), but it is weak in the browser: the real checker of Practice said
+  Brother for both of its validation videos ([practice-rule.md](practice-rule.md), "In the
+  browser"). So Practice does not offer it. It leaves 33 signs.
 - The result file is not in the repository. Data files are not committed.
 
 ## Regional variants
@@ -47,14 +50,14 @@ Status: draft. The validation results are in. The signer review is pending.
 | 3 | Alright | alright | 50. Alright | Greetings | 1 | 1 | 2/2 | yes | Needs fluent signer |
 | 4 | Thank you | thank-you | 55. Thank you | Greetings | 1 | 1 | 2/2 | yes | Needs fluent signer |
 | 5 | Pleased | pleased | 56. Pleased | Greetings | 1 | 1 | 2/2 | yes | Needs fluent signer |
-| 6 | Good Morning | good-morning | 51. Good Morning | Greetings | 1 | 2 | 2/2 | yes | Needs fluent signer |
+| 6 | Good morning | good-morning | 51. Good Morning | Greetings | 1 | 2 | 2/2 | yes | Needs fluent signer |
 | 7 | Good afternoon | good-afternoon | 52. Good afternoon | Greetings | 1 | 2 | 2/2 | yes | Needs fluent signer |
 | 8 | Good evening | good-evening | 53. Good evening | Greetings | 1 | 2 | 1/1 | yes | Needs fluent signer |
 | 9 | Good night | good-night | 54. Good night | Greetings | 1 | 2 | 2/2 | yes | Needs fluent signer |
 | 10 | Mother | mother | 60. Mother | People | 2 | 1 | 1/2 | no (weak) | Needs fluent signer |
 | 11 | Father | father | 61. Father | People | 2 | 1 | 1/2 | no (weak) | Needs fluent signer |
 | 12 | Brother | brother | 66. Brother | People | 2 | 1 | 1/2 | no (weak) | Needs fluent signer |
-| 13 | Sister | sister | 67. Sister | People | 2 | 1 | 2/2 | yes | Needs fluent signer |
+| 13 | Sister | sister | 67. Sister | People | 2 | 1 | 2/2 | no (weak in the browser) | Needs fluent signer |
 | 14 | Baby | baby | 63. Baby | People | 2 | 1 | 0/2 | no (weak) | Needs fluent signer |
 | 15 | Son | son | 58. Son | People | 2 | 2 | 1/1 | yes | Needs fluent signer |
 | 16 | Daughter | daughter | 59. Daughter | People | 2 | 2 | 2/2 | yes | Needs fluent signer |

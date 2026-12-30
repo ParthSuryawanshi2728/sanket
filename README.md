@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/readme-banner.svg" alt="Sanket: Indian Sign Language recognition, first for people who learn ISL" width="100%">
+  <img src="assets/brand/github/readme-banner.svg" alt="Sanket: Indian Sign Language recognition, first for people who learn ISL" width="100%">
 </p>
 
 <p align="center">
@@ -211,8 +211,9 @@ questions and ideas, open a [discussion](https://github.com/aashoday/sanket/disc
 
 ## Maintainers
 
-[@aashoday](https://github.com/aashoday), [@harishwargad](https://github.com/harishwargad) and
-[@SanskarShinde07](https://github.com/SanskarShinde07).
+[@aashoday](https://github.com/aashoday), [@harishwargad](https://github.com/harishwargad),
+[@SanskarShinde07](https://github.com/SanskarShinde07) and
+[@ParthSuryawanshi2728](https://github.com/ParthSuryawanshi2728).
 
 ## How to cite
 
@@ -231,3 +232,5 @@ From v0.3.0, Sanket is licensed under the [GNU Affero General Public License v3.
 
 The INCLUDE dataset, the manifests made from it and the shared landmarks are not covered by
 this license. They stay under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The avatars and the sign clips are also under CC BY 4.0. See
+[docs/web/avatar-licence.md](docs/web/avatar-licence.md).
