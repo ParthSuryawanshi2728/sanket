@@ -50,7 +50,6 @@ const COLOURS = {
 
 export type FeatherColour = keyof typeof COLOURS;
 
-
 type Props = { colour: FeatherColour; id?: string };
 
 /** One tail feather, for use in an <svg>. The eye is near 0,0 and the quill ends at 0,230. */

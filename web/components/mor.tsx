@@ -43,7 +43,6 @@ export type Mood = keyof typeof MOODS;
 /** Mor as a group, for use in another drawing. `animated` plays the move of the mood once. */
 type FigureProps = { mood: Mood; animated?: boolean };
 
-
 export function MorFigure(props: FigureProps) {
     return <MorDrawing {...props} id={useId()} />;
 }
