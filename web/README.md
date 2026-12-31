@@ -10,7 +10,6 @@ Node.js 26 (see `.nvmrc`).
 npm ci
 ```
 
-
 ## Run
 
 ```bash
